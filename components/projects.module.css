@@ -1,0 +1,41 @@
+.carousel {
+  --project-card-width: min(55rem, calc(100% - 3rem));
+  position: relative;
+  isolation: isolate;
+}
+
+.edge {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0 1rem;
+  width: calc((100% - var(--project-card-width)) / 2);
+  pointer-events: none;
+}
+
+.left {
+  --fade-direction: to right;
+  left: 0;
+}
+
+.right {
+  --fade-direction: to left;
+  right: 0;
+}
+
+.edge::before,
+.edge::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.edge::before {
+  backdrop-filter: blur(4px);
+  mask-image: linear-gradient(var(--fade-direction), black 20%, transparent 100%);
+}
+
+.edge::after {
+  background: linear-gradient(var(--fade-direction), color-mix(in oklch, var(--background) 55%, transparent), transparent 78%);
+  backdrop-filter: blur(12px);
+  mask-image: linear-gradient(var(--fade-direction), black, transparent 75%);
+}
